@@ -23,13 +23,25 @@ jira-mcp/
 
 ## Setup
 
-1.  **Install the Package:**
-    You can install the package in editable mode:
+1.  **Create and Activate Virtual Environment:**
+    It is recommended to use a virtual environment:
+    ```bash
+    # Create virtual environment
+    python3 -m venv .venv
+
+    # Activate it
+    source .venv/bin/activate
+    ```
+
+2.  **Install the Package:**
+    With the virtual environment activated, install the package in editable mode:
     ```bash
     pip install -e .
     ```
 
-2.  **Configuration:**
+
+
+3.  **Configuration:**
     The server works by reading environment variables. You must set the following environment variables:
     
     *   `JIRA_SERVER_URL`
@@ -38,6 +50,33 @@ jira-mcp/
     *   `JIRA_DEFAULT_FIELDS` (Optional)
 
     You can set these in your shell profile, or pass them when running the command.
+
+## MCP Configuration
+
+To use this server with an MCP client (like Claude Desktop), add the following configuration to your `claude_desktop_config.json` (or equivalent).
+
+Make sure to update the environment variables with your Jira credentials and check that the python path matches your local setup.
+
+```json
+{
+  "mcpServers": {
+    "jira-mcp": {
+        "type": "stdio",
+        "command": "/git/jira-mcp/.venv/bin/python3",
+        "args": [
+            "-m",
+            "jira_mcp.server"
+        ],
+        "env": {
+            "JIRA_SERVER_URL": "",
+            "JIRA_USERNAME": "",
+            "JIRA_API_TOKEN": "",
+            "JIRA_DEFAULT_FIELDS": "summary,status,description,labels,issuetype,issuelinks,customfield_11404"
+        }
+    }
+  }
+}
+```
 
 ## Running the Server
 
